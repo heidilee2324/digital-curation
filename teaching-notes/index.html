@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6453bb">
+  <meta name="description" content="參觀途中，留下發現、連結與靈感。你的五區參觀筆記本。">
+  <title>教學筆記｜數位策展</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="settings.css">
+  <script defer src="model.js"></script>
+  <script defer src="sharing.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#notes">跳至筆記內容</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">✎</span><span><a class="brand-home" href="../">數位策展</a><span class="brand-sub">教學筆記</span></span></div>
+    <div class="top-actions"><button class="button quiet" id="download">下載筆記</button><button class="button primary" id="share">分享給策展者</button></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="筆記分區">
+      <div class="sidebar-intro"><span class="eyebrow">沿途留下的想法</span><h2>我的參觀路線</h2><p>照自己的步調，隨時開始。</p></div>
+      <nav id="sections" aria-label="選擇展區"></nav>
+      <div class="journey"><div class="journey-label"><span>已留下筆記</span><strong id="progress-label">0 / 5 區</strong></div><progress id="progress" max="5" value="0">0 / 5</progress><p>不用每題都答，記下想留下的就好。</p></div>
+      <div class="privacy"><span aria-hidden="true">◇</span><div><strong>先留給自己</strong><p>不用登入。筆記保存在目前瀏覽器，只有你主動分享才會提供給策展者。</p></div></div>
+      <details class="receiver-settings" id="receiver-settings">
+        <summary>分享設定 <span id="receiver-badge">尚未設定</span></summary>
+        <p class="settings-intro">策展者設定 Google Apps Script 收件位置。</p>
+        <label for="receiver-url">Apps Script 收件網址</label>
+        <input id="receiver-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" aria-describedby="receiver-help">
+        <p id="receiver-help">貼上部署後以 /exec 結尾的「網頁應用程式」網址。</p>
+        <div class="settings-actions"><button class="button primary" id="save-receiver" type="button">儲存網址</button><button class="button quiet" id="test-receiver" type="button">測試連線</button></div>
+        <p id="receiver-status" role="status">尚未設定收件網址。</p>
+        <a href="setup.html" target="_blank" rel="noopener">查看設定步驟與收件程式</a>
+        <p class="settings-scope">儲存只套用目前瀏覽器。正式上線時，可下載設定檔，讓整個網站使用相同收件位置。</p>
+        <button class="button quiet" id="export-receiver" type="button" disabled>下載全站設定檔</button>
+        <button class="button quiet" id="reset-receiver" type="button">使用全站預設</button>
+      </details>
+    </aside>
+    <main id="notes" tabindex="-1">
+      <div class="page-intro"><span class="eyebrow">看見 · 聯想 · 留下來</span><h1>把剛剛的發現，<br class="mobile-break">留給自己。</h1><p>一個畫面、一句話，或是還沒想清楚的問題，都值得記下。</p></div>
+      <section class="note-sheet" aria-labelledby="section-title">
+        <div class="sheet-heading"><div class="section-badge" id="section-icon" aria-hidden="true">⌂</div><div><div class="sheet-kicker" id="section-kicker">參觀起點</div><h2 id="section-title">大廳</h2></div><span class="optional-tag">自由填寫</span></div>
+        <p class="section-description" id="section-description"></p>
+        <div id="fields"></div>
+        <div class="sheet-footer"><span id="field-progress">這一區尚未留下筆記</span><button class="button quiet" id="next">前往低年級教室</button></div>
+      </section>
+      <div class="save-line"><span class="save-icon" aria-hidden="true">✓</span><span role="status" id="save-status">筆記只保留在此瀏覽器</span></div>
+      <p class="storage-hint">換裝置、使用無痕模式或清除瀏覽器資料，筆記可能無法保留。離開前，記得下載一份。</p>
+      <footer class="page-footer"><span>每一個想法，都可以是一個新的起點。</span><span class="prototype">試用版 v01</span></footer>
+    </main>
+  </div>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-heading"><div><span class="eyebrow">由你決定分享多少</span><h2 id="share-title">把想法留給策展者</h2></div><button class="icon-button" id="close-share" aria-label="關閉分享面板">×</button></div>
+    <p>你的整本筆記依然留給自己。勾選想分享的區域，先看看即將分享的內容。</p>
+    <div class="connection-notice"><strong id="connection-title">尚未設定收件位置</strong><span id="connection-description">你可以先預覽或下載分享草稿。策展者可從側邊欄的「分享設定」接上收件網址。</span></div>
+    <fieldset id="share-options"><legend>選擇分享區域</legend></fieldset>
+    <div class="preview-heading"><h3>分享內容預覽</h3><span>匿名 · 僅包含勾選區域</span></div>
+    <pre id="share-preview" tabindex="0">勾選一個有筆記的區域，就能在這裡預覽。</pre>
+    <label class="share-consent"><input type="checkbox" id="share-consent">我同意將勾選區域的內容匿名提供給策展者作為展覽回饋。</label>
+    <p id="share-status" class="share-status" role="status"></p>
+    <div class="dialog-actions"><button class="button quiet" id="cancel-share">繼續寫筆記</button><button class="button quiet" id="download-share" disabled>下載分享草稿</button><button class="button primary" id="send-share" disabled>確認分享</button></div>
+  </dialog>
+</body>
+</html>
+

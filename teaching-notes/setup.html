@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分享設定步驟｜教學筆記</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="settings.css"></head>
+<body><main class="setup-guide"><span class="eyebrow">策展者設定</span><h1>把分享筆記收進 Google 試算表</h1><p>先準備收件表與 Google Apps Script，再回到筆記本側邊欄貼上網址。參展者只需選擇願意分享的內容。</p>
+<section><h2>先建立專用收件表</h2><ol><li>在 Google 雲端硬碟新增一份 Google 試算表，命名為「展覽參觀筆記回饋」。</li><li>試算表的共用設定維持「限制」。只分享給需要查看回饋的策展成員。</li><li>從該試算表選擇「擴充功能」中的「Apps Script」，開啟綁定的程式專案。</li></ol></section>
+<section><h2>貼上並初始化收件程式</h2><ol><li><a href="Code.gs" download="Code.gs">下載收件程式 Code.gs</a>，用文字編輯器開啟並複製全文。</li><li>在新建的 Apps Script 專案中，以提供的程式替換預設範例。若已有其他程式，請另外建立專案，保留原程式。</li><li>儲存後，在函式選單選擇 <code>setupNotebookReceiver</code>，按「執行」。首次執行需由你確認 Google 帳號與程式所要求的試算表權限。</li><li>回到試算表，確認多了「參觀筆記回饋」分頁，欄位為「分享時間、分享編號、展區、筆記內容」。程式不會刪除既有分頁。</li></ol></section>
+<section><h2>部署為網頁應用程式</h2><ol><li>選擇「部署」中的「新增部署作業」，類型選「網頁應用程式」。</li><li>執行身分選「我」，讓程式用你的權限寫入私人收件表。</li><li>存取對象選「所有人」，允許參展者不登入就能送出。若學校帳號沒有這個選項，需先確認管理員政策或改用允許此設定的帳號。</li><li>按「部署」，複製「網頁應用程式」網址。請使用 <code>/exec</code> 結尾的部署網址，不能用 <code>/dev</code> 或編輯器網址。</li></ol><p>這會開放收件程式供參展者提交資料；試算表本身仍維持私人。公開部署須由你確認後執行。</p></section>
+<section><h2>回到側邊欄完成設定</h2><ol><li>在筆記本側邊欄展開「分享設定」。</li><li>貼上部署網址，按「儲存網址」。這個設定只保留在目前瀏覽器。</li><li>按「測試連線」。顯示連線通過才表示目前可以讀取收件程式的回覆；這項測試不會新增筆記。</li><li>寫一段明確標示「測試用」的筆記，開啟分享面板、勾選展區與同意選項，再按「確認分享」。</li><li>確認頁面顯示收到幾區筆記，並在私人試算表核對實際新增的資料。完成這一步才算實際收件驗證。</li></ol></section>
+<section><h2>正式給參展者使用</h2><p>在側邊欄按「下載全站設定檔」，將下載的 <code>receiver-config.json</code> 放進本網站的 <code>teaching-notes</code> 資料夾，更新網站後，新訪客即可共用收件位置。原本已儲存的瀏覽器設定優先於全站預設。</p><p>此頁由 GitHub Pages 提供；展間的教學筆記入口可連到本網站的正式網址。</p></section>
+<section><h2>連線失敗時</h2><p>先確認 /exec 網址、部署版本、執行身分與「所有人」存取權限。修改 Apps Script 後，需要在「管理部署作業」更新部署版本。若顯示逾時或無法讀取回覆，請先查看試算表，再在原頁重試；不要把「請求已發出」當成「資料已收到」。</p><p>參考：<a href="https://developers.google.com/apps-script/guides/web" target="_blank" rel="noopener">Google 網頁應用程式部署文件</a>、<a href="https://developers.google.com/apps-script/guides/content" target="_blank" rel="noopener">Google Content Service 文件</a>。</p></section>
+<div class="guide-links"><a class="button primary" href="index.html">回到筆記本</a><a class="button quiet" href="Code.gs" download="Code.gs">下載收件程式</a></div></main></body></html>
+
