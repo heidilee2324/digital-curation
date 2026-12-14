@@ -1,23 +1,45 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="數位策展：展間探索與教學筆記。">
-  <title>數位策展</title>
-  <link rel="stylesheet" href="landing.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="教師，如何成為教師？帶著提問走進 TK、CK、PK 三個展間，探索教師的知識、經驗與專業判斷。">
+  <title>教育之路｜數位策展</title>
+  <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="entry.css">
+  <script src="welcome.js" defer></script>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">數位展間 · 學習與教學</p>
-    <h1>數位策展</h1>
-    <p class="intro">把展間裡的發現，化成自己的想法。</p>
-    <a class="entry" href="teaching-notes/">
-      <span class="icon" aria-hidden="true">✎</span>
-      <span><strong>教學筆記</strong><span class="description">記下參觀發現、教學聯想與回顧。</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    <p class="privacy">不用登入。筆記保存在目前瀏覽器，也可以下載留存。</p>
+  <main class="live-lobby" aria-label="教育之路主大廳">
+    <iframe title="教育之路 CC 主大廳" src="https://partyisland-course.dlll.nccu.edu.tw/exhibition?id=6b1ef409fd1ccb0159cdf5b5&amp;room=1&amp;watchType=preview" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    <nav class="live-controls" aria-label="參觀導覽">
+      <button class="reopen-button" type="button" data-open-welcome>重讀參觀提問</button>
+      <a href="teaching-notes/" target="_blank" rel="noopener noreferrer">教學筆記 ↗</a>
+      <a href="https://partyisland-course.dlll.nccu.edu.tw/exhibition?id=6b1ef409fd1ccb0159cdf5b5&amp;room=1&amp;watchType=preview" target="_blank" rel="noopener noreferrer">獨立開啟大廳 ↗</a>
+    </nav>
   </main>
+  <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-question">
+    <article class="welcome-card">
+      <button class="close-button" type="button" data-close-welcome aria-label="關閉引導視窗，開始參觀" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="welcome-brand"><span class="brand-mark" aria-hidden="true"></span>教育之路<span class="brand-divider" aria-hidden="true"></span>參觀起點</div>
+      <div class="title-block">
+        <p class="eyebrow">在開始參觀之前，請先想一想</p>
+        <h1 id="welcome-title">教師，<span>如何成為教師？</span></h1>
+        <p class="intro-copy">從學生走向教師，需要經歷什麼？<br>教師如何從學習知識，走向理解學生，並做出適合當下情境的教學選擇？</p>
+        <p class="intro-copy">接下來，請走進 TK、CK、PK 三個展間，留意教師如何選擇工具、組織內容與調整教法，並帶著這個問題探索：</p>
+      </div>
+      <p id="welcome-question" class="reflection-question">哪些知識、經驗與反思，<br>讓一個人逐漸成為教師？</p>
+      <ol class="visit-order" aria-label="建議參觀順序：TK、CK、PK">
+        <li><span class="order-number">01</span><span class="order-code">TK</span><span class="order-label">選擇工具</span></li>
+        <li><span class="order-number">02</span><span class="order-code">CK</span><span class="order-label">組織內容</span></li>
+        <li><span class="order-number">03</span><span class="order-code">PK</span><span class="order-label">調整教法</span></li>
+      </ol>
+      <footer class="welcome-footer">
+        <p>帶著你的想法開始參觀。<br>離開展覽前，再回頭看看：你的答案是否改變了？</p>
+        <button class="start-button" type="button" data-close-welcome>帶著問題，開始參觀 <span aria-hidden="true">→</span></button>
+      </footer>
+    </article>
+  </dialog>
 </body>
 </html>
